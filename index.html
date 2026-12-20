@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#171 Image Editor Pro - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="9" fill="#1c1917"/><circle cx="17" cy="17" r="5" fill="#f59e0b"/><path d="M6 38 L19 24 L27 31 L33 25 L42 38 Z" fill="#e7e5e4"/><rect x="3" y="3" width="42" height="42" rx="9" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>
+    <div>
+      <h1><span class="num">#171</span> Image Editor Pro</h1>
+      <p class="sub">Advanced - Canvas photo studio, fully offline</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="undoBtn" type="button" disabled>Undo</button>
+    <button id="redoBtn" type="button" disabled>Redo</button>
+    <button id="resetBtn" type="button">Reset</button>
+    <button id="downloadBtn" type="button" class="primary">Download PNG</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage card">
+    <div class="stage-head">
+      <div>
+        <h2 id="sourceName">Generated sample image</h2>
+        <p id="sourceMeta" class="muted">Sample scene drawn in code with Canvas. No photo file is bundled or loaded from the internet.</p>
+      </div>
+      <span id="canvasMeta" class="pill">960 x 640</span>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="editorCanvas" width="960" height="640" aria-label="Image editing canvas"></canvas>
+    </div>
+    <p id="statusMsg" class="status" role="status" aria-live="polite">Sample image ready. Adjust a slider, draw on the canvas, or upload your own image.</p>
+    <div class="row wrap">
+      <label class="file-btn" for="fileInput">Upload your image</label>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+      <button id="sampleBtn" type="button">Use generated sample</button>
+      <span class="muted small">Uploads stay on this device. Nothing is sent anywhere. Max 15 MB.</span>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <section class="card">
+      <h2>Presets</h2>
+      <div class="preset-grid" id="presetGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Filters</h2>
+      <div id="filterList"></div>
+      <p class="muted small">Filter string applied to the canvas:</p>
+      <code id="filterCode" class="code"></code>
+    </section>
+
+    <section class="card">
+      <h2>Transform and crop</h2>
+      <div class="row wrap">
+        <button id="rotateLeftBtn" type="button">Rotate left 90</button>
+        <button id="rotateRightBtn" type="button">Rotate right 90</button>
+        <button id="flipHBtn" type="button">Flip horizontal</button>
+        <button id="flipVBtn" type="button">Flip vertical</button>
+      </div>
+      <label class="field"><span>Crop preset (center crop)</span>
+        <select id="cropSelect">
+          <option value="original">Original ratio</option>
+          <option value="1:1">Square 1:1</option>
+          <option value="4:3">Classic 4:3</option>
+          <option value="3:2">Photo 3:2</option>
+          <option value="16:9">Wide 16:9</option>
+          <option value="9:16">Portrait 9:16</option>
+        </select>
+      </label>
+      <p id="transformMeta" class="muted small"></p>
+    </section>
+
+    <section class="card">
+      <h2>Draw and annotate</h2>
+      <label class="check"><input type="checkbox" id="brushToggle"> Brush mode (draw on the image)</label>
+      <div class="row">
+        <label class="field grow"><span>Brush color</span><input type="color" id="brushColor" value="#dc2626"></label>
+        <label class="field grow"><span>Brush size <b id="brushSizeVal">6</b> px</span><input type="range" id="brushSize" min="1" max="40" value="6"></label>
+      </div>
+      <div class="row wrap">
+        <button id="clearStrokesBtn" type="button">Clear drawings</button>
+        <span id="strokeMeta" class="muted small">0 strokes</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Text overlay</h2>
+      <label class="field"><span>Text</span><input type="text" id="textInput" maxlength="80" placeholder="Type text to place on the image"></label>
+      <div class="row">
+        <label class="field grow"><span>Color</span><input type="color" id="textColor" value="#ffffff"></label>
+        <label class="field grow"><span>Size <b id="textSizeVal">48</b> px</span><input type="range" id="textSize" min="14" max="120" value="48"></label>
+      </div>
+      <div class="row">
+        <label class="field grow"><span>Position X <b id="textXVal">50</b>%</span><input type="range" id="textX" min="0" max="100" value="50"></label>
+        <label class="field grow"><span>Position Y <b id="textYVal">85</b>%</span><input type="range" id="textY" min="0" max="100" value="85"></label>
+      </div>
+      <button id="addTextBtn" type="button" class="primary">Add text to image</button>
+      <ul id="textList" class="item-list"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <span>Built by MITHAIGHAR TOUFIQ</span>
+  <span class="muted">Project #171 - Advanced - Works offline, no external assets</span>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
